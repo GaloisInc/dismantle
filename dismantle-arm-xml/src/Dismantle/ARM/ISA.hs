@@ -126,4 +126,5 @@ quasimask = QuasiMask . fromIntegral
 
 
 instance KnownNat n => PP.Pretty (QuasiMask n) where
-  pPrint (QuasiMask w) = PP.text "QuasiMask" <> PP.pPrint "(" <> PP.pPrint (W.width w) <> PP.text "): " <> PP.pPrint w
+  pPrint (QuasiMask w) =
+    (PP.text "QuasiMask" <> PP.parens (PP.pPrint (W.width w)) <> PP.colon) PP.<+> PP.pPrint w
